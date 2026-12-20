@@ -283,6 +283,12 @@
     <loc>https://aaron-zon.github.io/linux/linux-directory.html</loc>
   </url>
   <url>
+    <loc>https://aaron-zon.github.io/linux/linux-file-command.html</loc>
+  </url>
+  <url>
+    <loc>https://aaron-zon.github.io/linux/linux-file-permission.html</loc>
+  </url>
+  <url>
     <loc>https://aaron-zon.github.io/linux/linux-firewall.html</loc>
   </url>
   <url>
@@ -305,6 +311,9 @@
   </url>
   <url>
     <loc>https://aaron-zon.github.io/linux/ubuntu/ubuntu-scp.html</loc>
+  </url>
+  <url>
+    <loc>https://aaron-zon.github.io/linux/ubuntu/ubuntu-simple.html</loc>
   </url>
   <url>
     <loc>https://aaron-zon.github.io/linux/ubuntu/ubuntu-software.html</loc>
