@@ -44,18 +44,34 @@ const nav: ThemeConfig['nav'] = [
     link: '/tools/to-base64'
   },
   {
+    text: '运维',
+    items: [
+      // 基础知识：Linux / 计算机网络 / shell /windows server
+      { text: 'Linux', link: '/linux/linux-intro' },
+      
+      // 服务器运维：Nginx / Tomcat / WebLogic / IIS / Oracle
+      { text: 'Nginx', link: '/nginx/nginx-intro' },
+      
+      // 自动化运维：Shell / Python / Ansible / Git
+
+      // 容器与云原生：Docker / Kubernetes / Helm
+      { text: 'Docker', link: '/docker/docker-intro' },
+
+
+      // 云计算与DevOps：AWS / Terraform / Jenkins / CI/CD
+
+      // 企业级运维：监控 / 日志 / 安全 / 高可用 / 备灾
+    ]
+  },
+  {
     text: '后端',
     items: [
       { text: 'Java', link: '/java/java-type'},
       { text: 'Node', link: '/node/node-global'},
       { text: 'Python', link: '/python/python-intro' },
       { text: 'Dart', link: '/dart/dart-intro' },
-      { text: 'Docker', link: '/docker/docker-intro' },
-      { text: 'Linux', link: '/linux/linux-intro' },
-      { text: 'Nginx', link: '/nginx/nginx-intro' },
       { text: 'Redis', link: '/redis/redis-intro' },
       { text: 'RabbitMQ', link: '/rabbitMQ/rabbitmq-intro' },
-
     ]
   },
   {
@@ -460,6 +476,10 @@ export const sidebar: ThemeConfig['sidebar'] = {
         {text: 'Linux 介绍', link: '/linux/linux-intro'},
         {text: 'Linux 目录', link: '/linux/linux-directory'},
         {text: 'Linux 基本命令', link: '/linux/linux-command'},
+        
+        {text: 'Linux 文件管理', link: '/linux/linux-file-command'},
+        {text: 'Linux 文件权限', link: '/linux/linux-file-permission'},
+
         {text: 'Linux 下载安装软件', link: '/linux/linux-software'},
         {text: 'Linux 安装java和tomcat', link: '/linux/java-tomcat'},
         {text: 'Linux 关闭防火墙', link: '/linux/linux-firewall'},
@@ -468,6 +488,7 @@ export const sidebar: ThemeConfig['sidebar'] = {
         {text: 'Linux scp传输', link: '/linux/linux-scp'},
         {text: 'Linux 定时任务', link: '/linux/linux-crontab'},
         {text: 'Linux 开机启动', link: '/linux/linux-boot'},
+
       ]
     },
     {
@@ -478,6 +499,17 @@ export const sidebar: ThemeConfig['sidebar'] = {
         {text: 'scp文件传输', link: '/linux/ubuntu/ubuntu-scp'},
         {text: '安装/使用 nginx', link: '/linux/ubuntu/ubuntu-nginx'},
         {text: '安装/使用 php', link: '/linux/ubuntu/ubuntu-php'},
+        {text: '案例1', link: '/linux/ubuntu/ubuntu-simple'},
+        // 文件管理	ls、cd、cp、mv、rm、find
+        // 文件权限	chmod、chown、用户和用户组
+        // 进程管理	ps、top、kill、systemctl
+        // 磁盘管理	df、du、mount、lsblk
+        // 网络命令	ping、curl、ss、ip
+        // 日志管理	journalctl、/var/log
+        // 软件安装	apt、dnf、yum
+        // SSH	远程登录、密钥认证
+        // 定时任务	crontab
+
       ]
     },
     {
@@ -679,7 +711,7 @@ export const sidebar: ThemeConfig['sidebar'] = {
 // https://vitepress.dev/reference/site-config
 export default defineConfig({
   lang: 'zh-CN',
-  title: 'Aaron Notes - 技术笔记与踩坑记录',
+  title: 'Aaron Notes',
   description: '前端开发笔记、Vue3、JavaScript、Java、Android、Docker、Redis、Linux 等技术的实战经验与踩坑记录',
   head: [
     ['link', { rel: 'icon', type: 'image/svg+xml', href: '/vite.svg' }],
