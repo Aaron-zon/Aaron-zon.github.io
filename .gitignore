@@ -30,3 +30,5 @@ coverage
 *.tsbuildinfo
 /docs/.vitepress/cache
 /.vitepress/**
+/docs/.vitepress/.temp/**
+.workbuddy/**
