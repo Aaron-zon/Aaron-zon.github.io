@@ -44,8 +44,8 @@ const words = computed(() => {
 })
 const scopeLabel = computed(() => {
   if (selectedUnit.value === ALL) return '全部单元'
-  if (selectedChapter.value === ALL) return `${selectedUnit.value} 全部章节`
-  return `${selectedUnit.value} ${selectedChapter.value}`
+  if (selectedChapter.value === ALL) return `第${selectedUnit.value}单元 全部章节`.replace('unit', '')
+  return `第${selectedUnit.value}单元 第${selectedChapter.value}课 `.replace('unit', '').replace('chapter', '')
 })
 const cells = ref([])
 const cols = computed(() => Math.ceil(Math.sqrt(cells.value.length)) || 1)
@@ -93,6 +93,12 @@ function answerText(cell) {
   return displayMode.value === 'chinese'
     ? (cell.word[0] || '')
     : (cell.word[2] || cell.word[0] || '')
+}
+
+function answerText2(cell) {
+  if (displayMode.value === 'all') return ''
+  if (displayMode.value === 'chinese') return ''
+  return cell.word[0]
 }
 
 function textClass(text) {
@@ -151,17 +157,17 @@ onMounted(generateBoard)
       </div>
     </div>
     <div class="status-line">
-      {{ scopeLabel }}共 {{ words.length }} 个单词，当前随机显示 {{ cells.length }} 个（不重复）·
-      {{ displayMode === 'all' ? '全显示模式：假名 / 日语 / 中文' : '点击格子翻开答案' }}
+      {{ scopeLabel }} 共 {{ words.length }} 个单词，当前随机显示 {{ cells.length }} 个（不重复）·
+      {{ displayMode === 'all' ? '全显示模式：假名 / 日语 / 中文' : '点击格子翻开答案1' }}
     </div>
     <!-- 显示栏：棋盘式格子 -->
     <div class="board" :style="{ gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))` }">
+        <!-- :title="cell.word.filter(Boolean).join(' / ')" -->
       <div
         v-for="cell in cells"
         :key="cell.id"
         class="cell"
         :class="{ revealed: cell.revealed }"
-        :title="cell.word.filter(Boolean).join(' / ')"
         @click="cell.revealed = !cell.revealed"
       >
         <div class="cell-lines">
@@ -172,6 +178,7 @@ onMounted(generateBoard)
             :class="displayMode === 'all' ? line.cls : textClass(line.text)"
           >{{ line.text }}</span>
         </div>
+        <span v-if="cell.revealed && answerText2(cell) && displayMode == 'japanese'" class="cell-answer2" :class="textClass(answerText2(cell))">{{ answerText2(cell) }}</span>
         <span v-if="cell.revealed && answerText(cell)" class="cell-answer" :class="textClass(answerText(cell))">{{ answerText(cell) }}</span>
       </div>
     </div>
@@ -287,6 +294,20 @@ onMounted(generateBoard)
   left: 0;
   right: 0;
   bottom: 0;
+  padding: 3px 4px;
+  background: rgba(230, 162, 60, 0.92);
+  color: #fff;
+  font-size: 12px;
+  line-height: 1.2;
+  text-align: center;
+  word-break: break-all;
+}
+
+.cell-answer2 {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 20px;
   padding: 3px 4px;
   background: rgba(230, 162, 60, 0.92);
   color: #fff;
