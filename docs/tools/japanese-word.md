@@ -158,7 +158,7 @@ onMounted(generateBoard)
     </div>
     <div class="status-line">
       {{ scopeLabel }} 共 {{ words.length }} 个单词，当前随机显示 {{ cells.length }} 个（不重复）·
-      {{ displayMode === 'all' ? '全显示模式：假名 / 日语 / 中文' : '点击格子翻开答案1' }}
+      {{ displayMode === 'all' ? '全显示模式：假名 / 日语 / 中文' : '点击格子翻开答案' }}
     </div>
     <!-- 显示栏：棋盘式格子 -->
     <div class="board" :style="{ gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))` }">
