@@ -25,6 +25,7 @@ export const blogRouter = {
     { text: 'Android WebView 调试', link: 'android-webview-debug' },
     { text: 'UUID', link: 'uuid' },
     { text: 'tailwind css', link: 'tailwindcss' },
+    { text: 'AWS批量下载S3资源', link: 'aws-s3-download' },
 
   ]
 }
